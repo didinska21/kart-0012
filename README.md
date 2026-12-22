@@ -28,3 +28,34 @@ and the rivals play by the same physics — they draft, overheat and slide too.
 - **60 item boxes + 80 coins per lap**, 6 boost pads, 5 cooling strips,
   a dirt shortcut on every track
 - Drift with SPACE and release for a boost; one hit = exactly one spin
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| WASD / arrow keys | drive |
+| SPACE (hold in a corner, release) | drift, then drift boost |
+| SHIFT | spend slipstream charge |
+| E or mouse click | fire item |
+| hold mouse | steer toward pointer |
+| 1 / 2 / 3, ENTER | pick track, start |
+| R / ESC | restart / back to menu |
+
+## Run it
+
+Serve `game/` with any static server and open it in desktop Chrome, e.g.
+`python3 -m http.server --directory game`. Screenshots are staged from the
+real simulation via `?shot=cover|drift|items|finish`.
+
+## Structure
+
+- `game/src/config.js` — tuning: kart, slipstream/heat, roster, items
+- `game/src/track.js` — three circuits, centerline sampling, placements
+- `game/src/race.js` — physics, AI, items, laps, positions, finish
+- `game/src/render.js` — world, karts, HUD, minimap, menu, podium
+- `game/src/input.js` / `audio.js` — keyboard+mouse, generated WebAudio
+- `game/src/shots.js` — deterministic screenshot scenes
+- `main.ts` + `vendor/makefun-game.ts` — make.fun hand-in and dossier
+
+MIT licensed. Original names, art and code; any resemblance to a plumber
+in a kart is purely thermal.
